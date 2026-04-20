@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  dashboard:
+    image: nginx:alpine
+    container_name: raft-dashboard
+    ports:
+      - "8080:80"
+    volumes:
+      - ./dashboard:/usr/share/nginx/html
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - raft-network
+    depends_on:
+      - node1
+      - node2
+      - node3
+
+  node1:
+    build: .
+    container_name: raft-node1
+    environment:
+      RAFT_PORT: 5001
+      PEER_ADDRESSES: "raft-node2:5002,raft-node3:5003"
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - raft-network
+    restart: unless-stopped
+
+  node2:
+    build: .
+    container_name: raft-node2
+    environment:
+      RAFT_PORT: 5002
+      PEER_ADDRESSES: "raft-node1:5001,raft-node3:5003"
+    ports:
+      - "5002:5002"
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - raft-network
+    restart: unless-stopped
+
+  node3:
+    build: .
+    container_name: raft-node3
+    environment:
+      RAFT_PORT: 5003
+      PEER_ADDRESSES: "raft-node1:5001,raft-node2:5002"
+    ports:
+      - "5003:5003"
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - raft-network
+    restart: unless-stopped
+
+networks:
+  raft-network:
+    driver: bridge

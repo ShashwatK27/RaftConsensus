@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raft Consensus Dashboard</title>
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Raft Consensus Algorithm Dashboard</h1>
+            <p>Real-time distributed consensus visualization</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Node Visualization -->
+            <section class="nodes-section">
+                <h2>📊 Node Status</h2>
+                <div class="nodes-grid" id="nodesGrid">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Replicated Logs -->
+            <section class="logs-section">
+                <h2>📜 Replicated Logs</h2>
+                <div class="logs-grid" id="logsGrid">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Control Panel -->
+            <section class="control-section">
+                <h2>🎮 Control Panel</h2>
+                
+                <div class="control-group">
+                    <h3>Log Management</h3>
+                    <div class="input-group">
+                        <input type="text" id="commandInput" placeholder="Enter command/log entry">
+                        <button onclick="addLogEntry()" class="btn btn-primary">➕ Add Entry</button>
+                    </div>
+                    <div class="leader-info" id="leaderInfo">
+                        <span id="leaderStatus">No leader elected</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Node Operations</h3>
+                    <div class="operation-buttons">
+                        <button onclick="killNode(5001)" class="btn btn-danger">💥 Kill Node 1</button>
+                        <button onclick="restartNode(5001)" class="btn btn-success">🔄 Restart Node 1</button>
+                    </div>
+                    <div class="operation-buttons">
+                        <button onclick="killNode(5002)" class="btn btn-danger">💥 Kill Node 2</button>
+                        <button onclick="restartNode(5002)" class="btn btn-success">🔄 Restart Node 2</button>
+                    </div>
+                    <div class="operation-buttons">
+                        <button onclick="killNode(5003)" class="btn btn-danger">💥 Kill Node 3</button>
+                        <button onclick="restartNode(5003)" class="btn btn-success">🔄 Restart Node 3</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>⚙️ Settings</h3>
+                    <label>
+                        <input type="checkbox" id="autoScroll" checked> Auto-scroll events
+                    </label>
+                    <label>
+                        <input type="checkbox" id="pauseUpdates"> Pause updates
+                    </label>
+                </div>
+            </section>
+        </div>
+
+        <!-- Event Feed -->
+        <section class="events-section">
+            <h2>📝 Event Feed</h2>
+            <div class="event-controls">
+                <button onclick="clearEvents()" class="btn btn-small">Clear</button>
+                <span id="eventCount">0 events</span>
+            </div>
+            <div class="event-feed" id="eventFeed">
+                <div class="event-placeholder">Waiting for events...</div>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-section">
+            <h2>📈 Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Events</div>
+                    <div class="stat-value" id="totalEvents">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Elections</div>
+                    <div class="stat-value" id="electionCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Log Entries</div>
+                    <div class="stat-value" id="logEntriesCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Uptime</div>
+                    <div class="stat-value" id="uptime">0s</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Network Diagram -->
+        <section class="network-section">
+            <h2>🌐 Network Topology</h2>
+            <svg id="networkDiagram" width="100%" height="300"></svg>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

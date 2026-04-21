@@ -271,6 +271,11 @@ class RaftNode:
         if leader_commit > self.commit_index:
             self.commit_index = min(leader_commit, len(self.log))
             
+            while self.last_applied < self.commit_index:
+                self.last_applied += 1
+                entry = self.log[self.last_applied - 1]
+                await self._notify_state_change(f"Applied entry: {entry['command']}")
+            
         return True
 
     def start(self):

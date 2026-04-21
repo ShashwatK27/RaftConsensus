@@ -70,6 +70,18 @@ function handleStatusUpdate(data) {
     drawNetworkTopology();
     updateLeaderStatus();
     renderLogs();
+    
+    // Update global log entries count
+    let maxLogs = 0;
+    Object.values(nodeStatusData).forEach(node => {
+        if (node && node.log && node.log.length > maxLogs) {
+            maxLogs = node.log.length;
+        }
+    });
+    const logEl = document.getElementById('logEntriesCount');
+    if (logEl) {
+        logEl.textContent = maxLogs;
+    }
 }
 
 function renderNodes() {
@@ -280,7 +292,7 @@ function addLogEntry() {
     let sent = false;
     for (const port of NODES) {
         const data = nodeStatusData[port];
-        if (data && data.state === 'leader' && websockets[port] && websockets[port].readyState === WebSocket.OPEN) {
+        if (data && data.state === 'leader' && data.is_alive && websockets[port] && websockets[port].readyState === WebSocket.OPEN) {
             websockets[port].send(JSON.stringify({
                 action: 'add_log',
                 command: command

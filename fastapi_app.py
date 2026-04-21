@@ -4,6 +4,8 @@ import json
 import sys
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import PlainTextResponse
+import time
 from state_machine import RaftNode
 from grpc_server import serve_grpc
 
@@ -58,6 +60,20 @@ async def broadcast_status():
     for conn in disconnected:
         if conn in active_connections:
             active_connections.remove(conn)
+
+@app.get("/", response_class=PlainTextResponse)
+async def get_logs():
+    if not node:
+        return "Node not initialized"
+    
+    if not node.log:
+        return "No log entries."
+    
+    text_lines = [f"--- Node {node.port} Logs ---"]
+    for i, entry in enumerate(node.log):
+        text_lines.append(f"[{i}] Term: {entry.get('term', 'N/A')} | Command: {entry.get('command', 'N/A')}")
+        
+    return "\n".join(text_lines)
 
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
